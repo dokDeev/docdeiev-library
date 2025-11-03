@@ -1,175 +1,228 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Доктор Деев — Лабораторные исследования</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Доктор Деев — Лабораторные исследования</title>
 
-  <style>
-    :root {
-      --green: #154d36;
-      --gold: #d9a63f;
-      --bg: #f8f7f3;
-      --text: #1d1d1d;
-    }
+<!-- Markdown парсер -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Rubik", "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
+<style>
+:root {
+  --green: #154d36;
+  --gold: #d9a63f;
+  --bg: #f8f7f3;
+  --text: #1d1d1d;
+}
 
-    header {
-      background: var(--green);
-      color: var(--gold);
-      text-align: center;
-      padding: 4rem 1rem 5rem;
-      background-image: linear-gradient(to bottom, rgba(21,77,54,0.92), rgba(21,77,54,0.85)), url("портрет-2.jpeg");
-      background-size: cover;
-      background-position: center top;
-      animation: fadeInHeader 1.5s ease-out;
-    }
+body {
+  font-family: "Rubik", "Segoe UI", sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
 
-    @keyframes fadeInHeader {
-      from { opacity: 0; transform: translateY(-20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+/* --- HERO --- */
+.hero {
+  position: relative;
+  height: 80vh;
+  background: linear-gradient(
+      rgba(21,77,54,0.55),
+      rgba(21,77,54,0.75)
+    ),
+    url("../assets/lab-bg.jpg") center center / cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 4rem 2rem;
+  color: #fff;
+  text-align: left;
+  animation: fadeInHero 1.5s ease-in-out;
+}
+@keyframes fadeInHero {
+  from { opacity: 0; transform: scale(1.02);}
+  to { opacity: 1; transform: scale(1);}
+}
 
-    header h1 {
-      font-size: 2.4rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
+.hero h1 {
+  font-size: 2.4rem;
+  margin: 0 0 1rem 0;
+  font-weight: 600;
+  color: var(--gold);
+}
+.hero p {
+  font-size: 1.1rem;
+  max-width: 640px;
+  margin-bottom: 2rem;
+}
 
-    header p {
-      font-size: 1.1rem;
-      color: #f5f2e8;
-    }
+/* --- CONTENT --- */
+section {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 3rem 1.2rem;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+h2 {
+  color: var(--green);
+  border-left: 4px solid var(--gold);
+  padding-left: 0.6rem;
+  margin-top: 2rem;
+}
+p, li {
+  font-size: 1.05rem;
+  margin-bottom: 0.8rem;
+}
+blockquote {
+  margin-left: 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--gold);
+  color: #444;
+}
 
-    .cta {
-      display: inline-block;
-      margin-top: 1.5rem;
-      background: var(--gold);
-      color: var(--green);
-      padding: 0.8rem 1.6rem;
-      border-radius: 6px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background 0.3s ease;
-    }
+/* --- BUTTON --- */
+.cta {
+  display: inline-block;
+  background-color: var(--gold);
+  color: #154d36;
+  font-weight: 600;
+  padding: 0.8rem 1.6rem;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-top: 1rem;
+  transition: background-color 0.2s ease;
+}
+.cta:hover {
+  background-color: #e5bb53;
+}
 
-    .cta:hover { background: #e8b94c; }
+/* --- FOOTER --- */
+footer {
+  background-color: var(--green);
+  color: #fff;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+footer a {
+  color: var(--gold);
+  margin: 0 0.6rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+footer a:hover {
+  text-decoration: underline;
+}
 
-    main {
-      max-width: 880px;
-      margin: 3rem auto;
-      padding: 0 1rem;
-      opacity: 0;
-      animation: fadeInContent 1.6s ease-out 0.3s forwards;
-    }
-
-    @keyframes fadeInContent {
-      to { opacity: 1; transform: none; }
-      from { opacity: 0; transform: translateY(20px); }
-    }
-
-    h2 {
-      color: var(--green);
-      border-bottom: 2px solid var(--gold);
-      margin: 2.5rem 0 1rem;
-      padding-bottom: 0.4rem;
-      font-size: 1.6rem;
-    }
-
-    p { margin-bottom: 1rem; }
-
-    blockquote {
-      margin: 1.5rem 0;
-      padding-left: 1rem;
-      border-left: 3px solid var(--gold);
-      color: #444;
-      font-style: italic;
-    }
-
-    footer {
-      background: var(--green);
-      color: #eee;
-      text-align: center;
-      padding: 2rem 1rem;
-      margin-top: 3rem;
-      font-size: 0.95rem;
-    }
-
-    .social {
-      margin-top: 1rem;
-    }
-    .social a {
-      color: var(--gold);
-      margin: 0 0.6rem;
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .social a:hover { text-decoration: underline; }
-
-    @media (max-width: 640px) {
-      header { padding: 3rem 1rem; }
-      header h1 { font-size: 1.8rem; }
-    }
-  </style>
+@media (max-width: 640px) {
+  .hero h1 { font-size: 1.8rem; }
+  .hero p { font-size: 1rem; }
+}
+</style>
 </head>
 
 <body>
-  <header>
-    <h1>Dr Deev | Holistic Medicine</h1>
-    <p>Лабораторные исследования и интерпретация результатов</p>
-    <a href="tel:+380676306877" class="cta">📞 Записаться на консультацию</a>
+  <header class="hero">
+    <h1>Лабораторные исследования</h1>
+    <p>Понять анализ — не значит поставить диагноз.  
+    Даже самый точный тест требует врача, который видит человека, а не только цифры.</p>
+    <a href="tel:+380676306877" class="cta">Записаться на консультацию</a>
   </header>
 
-  <main>
-    <h2>Зачем нужен врач при разборе анализов</h2>
-    <p>
-      Мышление врача отличается от мышления человека без медицинского образования. Даже если у вас есть распечатка анализов, врач смотрит на картину в целом — сопоставляя данные, историю, симптомы и динамику. То, что пациент может принять за проблему, часто является естественной реакцией организма.
-    </p>
+  <section id="content">
+    <div id="markdown" style="display:none;">
+# 🧬 Почему важно обсуждать анализы с врачом
 
-    <blockquote>
-      Даже AI-агенты, помогающие в трактовке анализов, оставляют последнее слово за врачом.
-    </blockquote>
+Вы можете знать свои цифры, но не видеть смысл.  
+Даже нормальные показатели бывают у больных — и наоборот.  
+Мы разбираем анализы так, чтобы вы понимали, **что важно, а что — нет повода для тревоги.**
 
-    <p>
-      Врач поможет увидеть тенденции — где начинается дефицит, а где уже идёт перегрузка; объяснит, почему норма всегда индивидуальна, и убережёт вас от излишней тревожности по пустякам.
-    </p>
+---
 
-    <h2>Что входит в анализ</h2>
-    <ul>
-      <li>Общий анализ крови — первый этап оценки состояния организма.</li>
-      <li>Биохимия — работа печени, почек, поджелудочной, электролитный баланс.</li>
-      <li>Гормональные исследования — щитовидная, надпочечники, половые гормоны.</li>
-      <li>Иммунограмма, витаминный профиль, микроэлементы и прочее.</li>
-    </ul>
+## 🔍 Общий анализ крови
+Повышенные лейкоциты не всегда инфекция,  
+а понижение гемоглобина — не всегда анемия.  
+Врач видит *соотношения*, динамику и контекст — то, чего не покажет бланк лаборатории.
 
-    <h2>Как строится работа</h2>
-    <ol>
-      <li>Вы присылаете результаты в удобном виде (фото, PDF, электронный кабинет SYNEVO или DILA).</li>
-      <li>Проводится анализ данных и консультация (онлайн или в Днепре).</li>
-      <li>Формируется понимание баланса систем и рекомендации по коррекции.</li>
-    </ol>
+---
 
-    <blockquote>
-      «Лаборатория не видит человека. Врач — видит.»
-    </blockquote>
-  </main>
+## 🧪 Биохимия
+Печёночные пробы, липидный спектр, ферменты —  
+всё это язык обмена веществ.  
+Мы объясняем, **когда стоит волноваться, а когда организм просто адаптируется.**
+
+---
+
+## ⚖️ Гормоны и стресс
+Гормоны не статичны: их колебания — часть жизни.  
+Ошибка многих — искать «идеальные» числа.  
+Нужно смотреть, **насколько тело справляется,** а не только результат на шкале.
+
+---
+
+## 💧 Анализ мочи
+Он прост, но часто показывает сбой раньше крови.  
+Белок, соли, эпителий — подсказки,  
+которые важно увидеть *в динамике*, а не в одном исследовании.
+
+---
+
+## 💊 Антибиотики и самодиагностика
+Частая ошибка — лечить цифры.  
+Даже если «в анализе что-то нашли», антибиотики не всегда решение.  
+Понимание механизма важнее, чем мгновенная реакция.
+
+---
+
+## 🤝 Что даёт консультация
+Вы перестаёте гадать и начинаете понимать.  
+Анализы становятся инструментом осознанного здоровья,  
+а не источником тревоги.
+
+> «Лаборатория даёт данные. Врач помогает увидеть смысл.»
+
+---
+
+**Обсуждаем анализы, тревоги и результаты**  
+в [Telegram](https://t.me/dr_deiev) и на [YouTube](https://www.youtube.com/@drdeiev).
+
+    </div>
+
+    <div id="rendered"></div>
+  </section>
 
   <footer>
     <p>© Доктор В. В. Деев | Целостная медицина | Днепр, Украина</p>
-    <div class="social">
-      <a href="https://t.me/dr_deiev" target="_blank">Telegram</a> | 
-      <a href="https://www.youtube.com/@drdeiev" target="_blank">YouTube</a> | 
-      <a href="https://www.instagram.com/dr_deiev" target="_blank">Instagram</a> | 
-      <a href="https://www.facebook.com/drdeiev" target="_blank">Facebook</a>
-    </div>
+    <p>
+      <a href="https://t.me/dr_deiev">Telegram</a> ·
+      <a href="https://www.youtube.com/@drdeiev">YouTube</a> ·
+      <a href="https://www.instagram.com/">Instagram</a> ·
+      <a href="https://www.facebook.com/">Facebook</a>
+    </p>
   </footer>
+
+<script>
+document.getElementById("rendered").innerHTML =
+  marked.parse(document.getElementById("markdown").innerText);
+
+function revealSections() {
+  document.querySelectorAll("section").forEach(sec => {
+    const rect = sec.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 100) {
+      sec.classList.add("visible");
+    }
+  });
+}
+window.addEventListener("scroll", revealSections);
+window.addEventListener("load", revealSections);
+</script>
 </body>
 </html>
