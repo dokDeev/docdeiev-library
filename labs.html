@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Доктор Деев — Лабораторные исследования</title>
+
+  <style>
+    :root {
+      --green: #154d36;
+      --gold: #d9a63f;
+      --bg: #f8f7f3;
+      --text: #1d1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Rubik", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: var(--green);
+      color: var(--gold);
+      text-align: center;
+      padding: 4rem 1rem 5rem;
+      background-image: linear-gradient(to bottom, rgba(21,77,54,0.92), rgba(21,77,54,0.85)), url("портрет-2.jpeg");
+      background-size: cover;
+      background-position: center top;
+      animation: fadeInHeader 1.5s ease-out;
+    }
+
+    @keyframes fadeInHeader {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #f5f2e8;
+    }
+
+    .cta {
+      display: inline-block;
+      margin-top: 1.5rem;
+      background: var(--gold);
+      color: var(--green);
+      padding: 0.8rem 1.6rem;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .cta:hover { background: #e8b94c; }
+
+    main {
+      max-width: 880px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      opacity: 0;
+      animation: fadeInContent 1.6s ease-out 0.3s forwards;
+    }
+
+    @keyframes fadeInContent {
+      to { opacity: 1; transform: none; }
+      from { opacity: 0; transform: translateY(20px); }
+    }
+
+    h2 {
+      color: var(--green);
+      border-bottom: 2px solid var(--gold);
+      margin: 2.5rem 0 1rem;
+      padding-bottom: 0.4rem;
+      font-size: 1.6rem;
+    }
+
+    p { margin-bottom: 1rem; }
+
+    blockquote {
+      margin: 1.5rem 0;
+      padding-left: 1rem;
+      border-left: 3px solid var(--gold);
+      color: #444;
+      font-style: italic;
+    }
+
+    footer {
+      background: var(--green);
+      color: #eee;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+      font-size: 0.95rem;
+    }
+
+    .social {
+      margin-top: 1rem;
+    }
+    .social a {
+      color: var(--gold);
+      margin: 0 0.6rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .social a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      header { padding: 3rem 1rem; }
+      header h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Dr Deev | Holistic Medicine</h1>
+    <p>Лабораторные исследования и интерпретация результатов</p>
+    <a href="tel:+380676306877" class="cta">📞 Записаться на консультацию</a>
+  </header>
+
+  <main>
+    <h2>Зачем нужен врач при разборе анализов</h2>
+    <p>
+      Мышление врача отличается от мышления человека без медицинского образования. Даже если у вас есть распечатка анализов, врач смотрит на картину в целом — сопоставляя данные, историю, симптомы и динамику. То, что пациент может принять за проблему, часто является естественной реакцией организма.
+    </p>
+
+    <blockquote>
+      Даже AI-агенты, помогающие в трактовке анализов, оставляют последнее слово за врачом.
+    </blockquote>
+
+    <p>
+      Врач поможет увидеть тенденции — где начинается дефицит, а где уже идёт перегрузка; объяснит, почему норма всегда индивидуальна, и убережёт вас от излишней тревожности по пустякам.
+    </p>
+
+    <h2>Что входит в анализ</h2>
+    <ul>
+      <li>Общий анализ крови — первый этап оценки состояния организма.</li>
+      <li>Биохимия — работа печени, почек, поджелудочной, электролитный баланс.</li>
+      <li>Гормональные исследования — щитовидная, надпочечники, половые гормоны.</li>
+      <li>Иммунограмма, витаминный профиль, микроэлементы и прочее.</li>
+    </ul>
+
+    <h2>Как строится работа</h2>
+    <ol>
+      <li>Вы присылаете результаты в удобном виде (фото, PDF, электронный кабинет SYNEVO или DILA).</li>
+      <li>Проводится анализ данных и консультация (онлайн или в Днепре).</li>
+      <li>Формируется понимание баланса систем и рекомендации по коррекции.</li>
+    </ol>
+
+    <blockquote>
+      «Лаборатория не видит человека. Врач — видит.»
+    </blockquote>
+  </main>
+
+  <footer>
+    <p>© Доктор В. В. Деев | Целостная медицина | Днепр, Украина</p>
+    <div class="social">
+      <a href="https://t.me/dr_deiev" target="_blank">Telegram</a> | 
+      <a href="https://www.youtube.com/@drdeiev" target="_blank">YouTube</a> | 
+      <a href="https://www.instagram.com/dr_deiev" target="_blank">Instagram</a> | 
+      <a href="https://www.facebook.com/drdeiev" target="_blank">Facebook</a>
+    </div>
+  </footer>
+</body>
+</html>
