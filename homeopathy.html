@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Доктор Деев — Гомеопатия</title>
+
+<!-- приоритетная загрузка фото -->
+<link rel="preload" as="image" href="портрет-2.jpg">
+
+<style>
+  :root {
+    --green: #154d36;
+    --gold: #d9a63f;
+    --beige: #f6f3ea;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Rubik", "Segoe UI", sans-serif;
+    background-color: var(--beige);
+    color: var(--green);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+  }
+
+  /* шапка */
+  header {
+    position: relative;
+    height: 95vh;
+    background: url("портрет-2.jpg") center top / cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    color: var(--gold);
+    opacity: 0;
+    animation: fadeInHeader 1.6s ease forwards;
+  }
+
+  @keyframes fadeInHeader {
+    from { opacity: 0; transform: scale(1.01); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* мягкий градиент внизу фото */
+  header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(21,77,54,0.45), rgba(0,0,0,0));
+  }
+
+  header .overlay-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  header img.logo {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.2rem;
+    width: 90px;
+    z-index: 3;
+  }
+
+  header h1 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin: 0 0 1rem 0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  }
+
+  .cta-button {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--green);
+    font-weight: 600;
+    padding: 0.8rem 1.6rem;
+    border-radius: 6px;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    transition: all 0.3s ease;
+  }
+
+  .cta-button:hover {
+    background: var(--green);
+    color: var(--beige);
+  }
+
+  .social-top {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    display: flex;
+    gap: 1rem;
+    z-index: 3;
+  }
+
+  .social-top a img {
+    width: 28px;
+    height: 28px;
+    filter: brightness(0) saturate(100%) invert(74%) sepia(61%) saturate(451%) hue-rotate(3deg) brightness(98%) contrast(92%);
+    transition: 0.3s;
+  }
+
+  .social-top a img:hover {
+    filter: brightness(0) saturate(100%) invert(33%) sepia(13%) saturate(1663%) hue-rotate(103deg) brightness(96%) contrast(97%);
+  }
+
+  main {
+    max-width: 880px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1.2s ease;
+  }
+
+  main.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  section {
+    background: var(--beige);
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  h2 {
+    color: var(--green);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.6rem;
+  }
+
+  blockquote {
+    border-left: 4px solid var(--gold);
+    margin: 1rem 0;
+    padding-left: 1rem;
+    color: #333;
+  }
+
+  footer {
+    background: var(--green);
+    color: var(--beige);
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+
+  footer a {
+    color: var(--gold);
+    margin: 0 0.5rem;
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    header h1 { font-size: 1.6rem; }
+    .cta-button { padding: 0.6rem 1.2rem; }
+  }
+</style>
+</head>
+
+<body>
+  <header>
+    <img src="67.png" alt="Logo" class="logo" />
+    <div class="social-top">
+      <a href="https://t.me/dr_deiev" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/telegram.svg" alt="Telegram" /></a>
+      <a href="https://www.youtube.com/@DrDeiev" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg" alt="YouTube" /></a>
+      <a href="https://www.instagram.com/dr.deiev" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram" /></a>
+      <a href="https://www.facebook.com/dr.deiev" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook" /></a>
+    </div>
+    <div class="overlay-content">
+      <h1>Dr Deev | Holistic Medicine</h1>
+      <a href="tel:+380676306877" class="cta-button">📞 Записаться на приём</a>
+      <p>Консультации в Днепре и онлайн (Украина / діаспора)</p>
+    </div>
+  </header>
+
+  <main id="content">
+    <section>
+      <h2>🩺 Врач-гомеопат</h2>
+      <p><strong>Доктор Деев | Целостная медицина</strong><br>
+      Семейный врач, гомеопат, остеопат. Цель — восстановление человека, а не борьба с диагнозом.</p>
+      <blockquote>Гомеопатия наиболее эффективна при функциональных расстройствах хронического течения.</blockquote>
+    </section>
+
+    <section>
+      <h2>📍 Позиционирование</h2>
+      <p>Гомеопатия — не альтернатива, а индивидуализированная медицина. Метод, объединяющий наблюдательность, анализ и уважение к природе организма.</p>
+      <ul>
+        <li>Пациент — активный участник процесса.</li>
+        <li>Лечение — диалог, а не рецепт.</li>
+        <li>Цель — восстановление равновесия, а не подавление симптомов.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>💡 Философия и принципы</h2>
+      <ol>
+        <li><strong>Similia similibus curantur</strong> — подобное лечится подобным.</li>
+        <li><strong>Individuum primum</strong> — лечим человека, а не болезнь.</li>
+        <li><strong>Minimal dosis</strong> — минимальная эффективная доза.</li>
+        <li><strong>Observatio</strong> — наблюдение впереди вмешательства.</li>
+      </ol>
+      <blockquote>«Мягко, быстро, надёжно и навсегда» — формула Ганемана.</blockquote>
+    </section>
+
+    <section>
+      <h2>⚙️ Алгоритм приёма</h2>
+      <ol>
+        <li>Первичная консультация — разговор, сбор симптомов, понимание человека.</li>
+        <li>Анализ тотальности — физические, эмоциональные, модальные признаки.</li>
+        <li>Подбор препарата по принципу подобия.</li>
+        <li>Наблюдение за первичной реакцией.</li>
+        <li>Коррекция при необходимости.</li>
+      </ol>
+      <blockquote>Каждый случай — отдельная история, а не пункт протокола.</blockquote>
+    </section>
+
+    <section>
+      <h2>📞 Контакты</h2>
+      <p><strong>Телефон:</strong> <a href="tel:+380676306877">+380 67 630 68 77</a><br>
+      <strong>Telegram:</strong> <a href="https://t.me/dr_deiev">@dr_deiev</a><br>
+      <strong>Онлайн:</strong> Zoom / Telegram<br>
+      <strong>Формат:</strong> 40–60 мин, индивидуальный подход</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Доктор В. В. Деев | Целостная медицина | Днепр, Украина</p>
+    <div>
+      <a href="https://t.me/dr_deiev" target="_blank">Telegram</a> • 
+      <a href="https://www.youtube.com/@DrDeiev" target="_blank">YouTube</a> • 
+      <a href="https://www.instagram.com/dr.deiev" target="_blank">Instagram</a> • 
+      <a href="https://www.facebook.com/dr.deiev" target="_blank">Facebook</a>
+    </div>
+  </footer>
+
+  <script>
+    const content = document.getElementById('content');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const trigger = window.innerHeight * 0.7;
+      if (y > trigger - 100) content.classList.add('visible');
+    });
+  </script>
+</body>
+</html>
