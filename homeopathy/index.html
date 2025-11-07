@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гомеопатия | Доктор Деев</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&family=Mulish:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#154d36;
+  --gold:#d9a63f;
+  --light:#f6f8f5;
+}
+body{
+  margin:0;
+  font-family:"Rubik","Helvetica Neue",sans-serif;
+  color:var(--green);
+  background:var(--light);
+  line-height:1.7;
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  padding:80px 8%;
+  background:linear-gradient(120deg,#eef4f3 0%,#fdfdfb 100%);
+}
+.hero-text{flex:1 1 420px;max-width:600px;}
+.hero-text h1{font-size:2.4rem;margin-bottom:20px;color:var(--green);}
+.hero-text p{font-size:1.2rem;margin-bottom:40px;}
+.hero-text .cta{
+  background:var(--gold);
+  color:var(--green);
+  padding:14px 32px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:600;
+  transition:.3s;
+}
+.hero-text .cta:hover{background:#e0b757;}
+.hero-image{flex:1 1 420px;text-align:center;}
+.hero-image img{
+  width:100%;
+  max-width:500px;
+  border-radius:12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.15);
+}
+
+/* ---------- SECTIONS ---------- */
+section{
+  padding:80px 10%;
+}
+.alt{
+  background:linear-gradient(180deg,#fdfdfb 0%,#eef4f3 100%);
+}
+h2{text-align:center;margin-bottom:40px;font-size:1.8rem;}
+ul{max-width:700px;margin:auto;list-style:none;padding:0;}
+ul li{padding:6px 0;border-bottom:1px solid rgba(21,77,54,.1);}
+blockquote{
+  font-family:"Mulish",serif;
+  font-size:1.1rem;
+  font-style:italic;
+  max-width:700px;
+  margin:0 auto;
+  color:#1c5c45;
+  text-align:center;
+}
+
+/* ---------- FOOTER ---------- */
+.footer{
+  background:var(--green);
+  color:var(--light);
+  padding:60px 8%;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+}
+.footer-logo img{
+  width:120px;
+  border-radius:8px;
+}
+.footer-text{
+  flex:1 1 300px;
+  margin-left:40px;
+  font-family:"Mulish",sans-serif;
+}
+.footer-text a{
+  display:inline-block;
+  background:var(--gold);
+  color:var(--green);
+  padding:10px 24px;
+  border-radius:10px;
+  margin-top:20px;
+  text-decoration:none;
+  font-weight:600;
+}
+@media(max-width:768px){
+  .hero{flex-direction:column-reverse;text-align:center;}
+  .hero-text{max-width:none;}
+  .hero-image img{max-width:90%;}
+  .footer{flex-direction:column;text-align:center;}
+  .footer-text{margin:20px 0 0 0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Гомеопатия — наука индивидуального равновесия</h1>
+    <p>Врач гомеопат подбирает препарат, который соответствует всему состоянию человека. Один препарат, точно в цель.</p>
+    <a href="tel:+380676306877" class="cta">Записаться на консультацию</a>
+  </div>
+  <div class="hero-image">
+    <img src="doctor.jpg" alt="Доктор Деев">
+  </div>
+</section>
+
+<!-- 02 -->
+<section>
+  <h2>Что делает гомеопатию современной медициной</h2>
+  <p style="max-width:700px;margin:auto;text-align:center;">
+  Гомеопатия — не альтернатива, а тонкий инструмент в арсенале врача общей практики.  
+  Она дополняет протокольную медицину, включает собственные ресурсы регуляции и восстанавливает гомеостаз.
+  </p>
+</section>
+
+<!-- 03 -->
+<section class="alt">
+  <blockquote>
+    «Главная задача врача — помочь жизненной силе восстановить гармонию, а не бороться с симптомом.»  
+    <br>— Самуэль Ганеман
+  </blockquote>
+</section>
+
+<!-- 04 -->
+<section>
+  <h2>Как проходит приём</h2>
+  <ul>
+    <li>Подробный сбор анамнеза, включая эмоциональные реакции и модальности.</li>
+    <li>Выбор препарата по тотальности симптомов и реактивности.</li>
+    <li>Наблюдение за реакцией и коррекция дозы.</li>
+    <li>Долгосрочная стабилизация и профилактика рецидивов.</li>
+  </ul>
+</section>
+
+<!-- 05 -->
+<section class="alt">
+  <h2>Гомеопат — врач объективной диагностики</h2>
+  <p style="max-width:720px;margin:auto;text-align:center;">
+  Перед назначением оцениваются основные системы организма — сон, пищеварение, вегетативный баланс, гормональные оси.  
+  Лабораторная и инструментальная база — обязательная часть приёма.
+  </p>
+</section>
+
+<!-- 06 -->
+<section>
+  <h2>Логика препарата</h2>
+  <p style="max-width:700px;margin:auto;text-align:center;">
+  Каждый препарат — модель реакции организма.  
+  Мы ищем не «таблетку от симптома», а образ реагирования, который совпадает с человеком в данный момент.  
+  Один препарат — одна точка равновесия.
+  </p>
+</section>
+
+<!-- 07 -->
+<section class="alt">
+  <h2>Наблюдение</h2>
+  <p style="max-width:700px;margin:auto;text-align:center;">
+  Наблюдение — это сопровождение. Врач и пациент работают в одной динамике:  
+  оцениваются сон, настроение, реакции на стресс, корректируются назначения по изменению всего организма.
+  </p>
+</section>
+
+<!-- 08 -->
+<section>
+  <h2>Показания</h2>
+  <ul>
+    <li>Хроническая усталость, вегетативные дисфункции</li>
+    <li>Тревога, стресс, посттравматические состояния</li>
+    <li>Нарушения сна, аппетита, цикла</li>
+    <li>Функциональные заболевания ЖКТ, дыхания, ССС</li>
+    <li>Реабилитация после тяжёлых болезней</li>
+  </ul>
+</section>
+
+<!-- 09 -->
+<section class="alt">
+  <h2>Роль лабораторной диагностики</h2>
+  <p style="max-width:720px;margin:auto;text-align:center;">
+  Современная гомеопатия не противопоставляет себя объективным методам.  
+  Лабораторные данные — способ оценить реакцию организма на терапию.  
+  Это врачебная медицина, где данные и чувствительность работают вместе.
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo"><img src="09.png" alt="Логотип Доктора Деева"></div>
+  <div class="footer-text">
+    <p>Dr. Deiev — Holistic Medicine • Gentle Treatment • Homeopathy • Schuessler Salts</p>
+    <a href="tel:+380676306877">Записаться на консультацию</a>
+  </div>
+</footer>
+
+</body>
+</html>
